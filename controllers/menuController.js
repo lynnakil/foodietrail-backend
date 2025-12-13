@@ -1,17 +1,22 @@
-// controllers/menuController.js
-const menuModel = require('../models/menuModel');
+const menuModel = require("../models/menuModel");
 
 exports.getMenu = async (req, res) => {
-    const { placeId, type } = req.query;
+  const { restaurantId, coffeeShopId } = req.query;
 
-    if (!placeId || !type) {
-        return res.status(400).json({ error: "placeId and type required" });
+  try {
+    let menu;
+
+    if (restaurantId) {
+      menu = await menuModel.getByRestaurant(restaurantId);
+    } else if (coffeeShopId) {
+      menu = await menuModel.getByCoffeeShop(coffeeShopId);
+    } else {
+      return res.status(400).json({ error: "restaurantId or coffeeShopId required" });
     }
 
-    try {
-        const [rows] = await menuModel.getMenu(placeId, type);
-        res.json(rows);
-    } catch (err) {
-        res.status(500).json({ error: "Failed to load menu" });
-    }
+    res.json(menu);
+  } catch (err) {
+    console.error("MENU ERROR:", err);
+    res.status(500).json({ error: "Failed to load menu" });
+  }
 };
