@@ -1,8 +1,8 @@
 const mysql = require("mysql2");
 
-const pool = mysql.createPool({
-  uri: process.env.MYSQL_URL,
-  database: "railway"
-});
+// Railway provides MYSQL_URL automatically
+// Example: mysql://user:password@host:port/database
+const pool = mysql.createPool(process.env.MYSQL_URL);
 
+// Export promise-based pool
 module.exports = pool.promise();
