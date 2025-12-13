@@ -37,6 +37,12 @@ app.use(express.json());
 app.get('/', (req, res) => {
   res.json({ message: 'FoodieTrail backend running' });
 });
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log("Server running on port", PORT);
+});
+
 
 // connect routes
 app.use('/api/auth', authRoutes);
@@ -50,6 +56,4 @@ app.use('/api/reviews', reviewRoutes);
 app.use('/api/shop', shopRoutes);
 app.use('/api/contact', contactRoutes);
 
-app.listen(process.env.PORT, () => {
-  console.log(`Server running on port ${process.env.PORT}`);
-});
+
