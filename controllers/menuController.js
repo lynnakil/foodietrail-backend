@@ -8,10 +8,14 @@ exports.getMenu = async (req, res) => {
 
     if (restaurantId) {
       menu = await menuModel.getByRestaurant(restaurantId);
-    } else if (coffeeShopId) {
+    } 
+    else if (coffeeShopId) {
       menu = await menuModel.getByCoffeeShop(coffeeShopId);
-    } else {
-      return res.status(400).json({ error: "restaurantId or coffeeShopId required" });
+    } 
+    else {
+      return res
+        .status(400)
+        .json({ error: "restaurantId or coffeeShopId required" });
     }
 
     res.json(menu);
