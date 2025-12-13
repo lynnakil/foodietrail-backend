@@ -24,6 +24,13 @@ app.use(
     credentials: true,
   })
 );
+app.get('/api/version', (req, res) => {
+  res.json({
+    ok: true,
+    version: "DEBUG-VERSION-1",
+    time: new Date().toISOString()
+  });
+});
 
 app.use(express.json());
 
